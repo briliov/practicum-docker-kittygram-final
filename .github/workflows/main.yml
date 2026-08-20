@@ -61,6 +61,9 @@ jobs:
 
   build-and-push-to-docker-hub:
     name: Push ${{ matrix.service }} docker image to DockerHub
+    needs:
+      - testing-backend
+      - testing-frontend
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -81,7 +84,8 @@ jobs:
       - name: Push to DockerHub
         uses: docker/build-push-action@v4
         with:
-          context: ./${{ matrix.service }}/
+          context: './${{ matrix.service }}/'
           push: true
-          tags: nexordon/kittygram_${{ matrix.service }}:latest
+          tags: 'nexordon/kittygram_${{ matrix.service }}:latest'
+
 
