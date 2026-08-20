@@ -1,3 +1,5 @@
+"""Views for cat application."""
+
 from rest_framework import viewsets
 from rest_framework.pagination import PageNumberPagination
 
@@ -6,15 +8,20 @@ from .serializers import AchievementSerializer, CatSerializer
 
 
 class CatViewSet(viewsets.ModelViewSet):
+    """ViewSet for Cat model handling all CRUD operations."""
+
     queryset = Cat.objects.all()
     serializer_class = CatSerializer
     pagination_class = PageNumberPagination
 
     def perform_create(self, serializer):
+        """Save the new cat instance with the current user as owner."""
         serializer.save(owner=self.request.user)
 
 
 class AchievementViewSet(viewsets.ModelViewSet):
+    """ViewSet for Achievement model handling all CRUD operations."""
+
     queryset = Achievement.objects.all()
     serializer_class = AchievementSerializer
     pagination_class = None
