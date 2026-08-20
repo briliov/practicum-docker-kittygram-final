@@ -12,19 +12,19 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
   backend:
-    image: nexordon/nexordon/kittygram_backend
+    image: nexordon/kittygram_backend
     env_file: .env
     volumes:
       - static:/static
       - media:/media
   frontend:
-    image: nexordon/nexordon/kittygram_frontend
+    image: nexordon/kittygram_frontend
     env_file: .env
     command: cp -r /app/build/. /static/
     volumes:
       - static:/static
   nginx:
-    image: nexordon/nexordon/kittygram_nginx
+    image: nexordon/kittygram_nginx
     env_file: .env
     volumes:
       - static:/static
