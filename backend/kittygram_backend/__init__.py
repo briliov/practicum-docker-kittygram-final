@@ -1,0 +1,1 @@
+"""Kittygram backend core package."""
