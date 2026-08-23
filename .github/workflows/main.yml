@@ -62,7 +62,7 @@ jobs:
           npm run test
 
   build-and-push-to-docker-hub:
-    name: Push ${{ matrix.name }} docker image to DockerHub
+    name: Push ${{ matrix.service }} docker image to DockerHub
     needs:
       - testing-backend
       - testing-frontend
@@ -74,8 +74,8 @@ jobs:
             name: backend
           - service: frontend
             name: frontend
-          - service: gateway
-            name: nginx
+          - service: nginx
+            name: gateway
     steps:
       - name: Check out the repo
         uses: actions/checkout@v3
