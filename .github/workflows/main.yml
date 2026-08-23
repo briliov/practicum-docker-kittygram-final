@@ -72,7 +72,7 @@ jobs:
         include:
           - service: backend
           - service: frontend
-          - service: nginx
+          - service: gateway
     steps:
       - name: Check out the repo
         uses: actions/checkout@v3
