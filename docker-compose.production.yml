@@ -15,7 +15,7 @@ services:
     image: nexordon/kittygram_backend
     env_file: .env
     volumes:
-      - static:/app/static/backend/
+      - static:/app/static/
       - media:/media
   frontend:
     image: nexordon/kittygram_frontend
