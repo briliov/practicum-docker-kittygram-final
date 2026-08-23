@@ -123,7 +123,7 @@ jobs:
             sudo docker compose -f docker-compose.production.yml exec backend python manage.py migrate
             sudo docker compose -f docker-compose.production.yml exec backend python manage.py collectstatic --no-input
             sudo docker compose -f docker-compose.production.yml exec backend cp -r /app/static/. /static/backend/
-  telegram-send-motification:
+  telegram-send-notification:
     name: Send notification to Telegram account
     runs-on: ubuntu-latest
     needs: deploy
