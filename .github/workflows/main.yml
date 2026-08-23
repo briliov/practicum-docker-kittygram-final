@@ -62,7 +62,7 @@ jobs:
           npm run test
 
   build-and-push-to-docker-hub:
-    name: Push ${{ matrix.service }} docker image to DockerHub
+    name: Push ${{ matrix.name }} docker image to DockerHub
     needs:
       - testing-backend
       - testing-frontend
@@ -71,8 +71,11 @@ jobs:
       matrix:
         include:
           - service: backend
+            name: backend
           - service: frontend
+            name: frontend
           - service: gateway
+            name: nginx
     steps:
       - name: Check out the repo
         uses: actions/checkout@v3
@@ -88,7 +91,7 @@ jobs:
         with:
           context: './${{ matrix.service }}/'
           push: true
-          tags: 'nexordon/kittygram_${{ matrix.service }}:latest'
+          tags: 'nexordon/kittygram_${{ matrix.name }}:latest'
 
   deploy:
     name: Project deploy
