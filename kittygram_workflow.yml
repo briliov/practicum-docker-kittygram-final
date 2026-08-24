@@ -71,8 +71,11 @@ jobs:
       matrix:
         include:
           - service: backend
+            name: backend
           - service: frontend
+            name: frontend
           - service: nginx
+            name: gateway
     steps:
       - name: Check out the repo
         uses: actions/checkout@v3
@@ -88,7 +91,7 @@ jobs:
         with:
           context: './${{ matrix.service }}/'
           push: true
-          tags: 'nexordon/kittygram_${{ matrix.service }}:latest'
+          tags: 'nexordon/kittygram_${{ matrix.name }}:latest'
 
   deploy:
     name: Project deploy
@@ -119,9 +122,10 @@ jobs:
             sudo docker compose -f docker-compose.production.yml up -d --no-build
             sudo docker compose -f docker-compose.production.yml exec backend python manage.py migrate
             sudo docker compose -f docker-compose.production.yml exec backend python manage.py collectstatic --no-input
-            sudo docker compose -f docker-compose.production.yml exec backend cp -r /app/static/. /static/backend_static/
+            sudo docker compose -f docker-compose.production.yml exec backend cp -r /app/collected_static/. /backend_static/static/
 
-  telegram-send-motification:
+            
+  telegram-send-notification:
     name: Send notification to Telegram account
     runs-on: ubuntu-latest
     needs: deploy

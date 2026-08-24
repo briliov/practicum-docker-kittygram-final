@@ -12,17 +12,19 @@ services:
     volumes:
       - pg_data:/var/lib/postgresql/data
   backend:
+    depends_on:
+      - db
     build: ./backend/
     env_file: .env
     volumes:
-      - static:/static
+      - static:/backend_static
       - media:/media
   frontend:
     build: ./frontend/
     env_file: .env
-    command: cp -r /app/build/. /static/
+    command: cp -r /app/build/. /frontend_static/
     volumes:
-      - static:/static
+      - static:/frontend_static
   nginx:
     build: ./nginx/
     env_file: .env
@@ -34,3 +36,4 @@ services:
     depends_on:
       - db
       - backend
+      - frontend
