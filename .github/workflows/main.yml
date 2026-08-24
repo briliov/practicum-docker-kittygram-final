@@ -26,12 +26,18 @@ jobs:
         uses: actions/setup-python@v4
         with:
           python-version: 3.12
+          cache: 'pip'
+          cache-dependency-path: 'backend/requirements.txt'
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip setuptools
-          pip install flake8==7.3.0 flake8-isort==7.0.0
-          pip install -r ./backend/requirements.txt
-      - name: Test with flake and django tests
+          pip install -r ./backend/requirements/requirements.lint.txt
+          pip install -r backend/requirements.txt
+      - name: Run linter
+        run: |
+          cd backend/
+          python -m flake8
+      - name: Test with django tests
         env:
           POSTGRES_USER: django_user
           POSTGRES_PASSWORD: <PASSWORD>
@@ -39,8 +45,7 @@ jobs:
           DB_HOST: 127.0.0.1
           DB_PORT: 5432
         run: |
-          cd backend/ 
-          python -m flake8
+          cd backend/
           python manage.py test
   testing-frontend:
     name: Testing frontend
