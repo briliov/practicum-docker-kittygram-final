@@ -15,19 +15,19 @@ services:
     image: nexordon/kittygram_backend
     env_file: .env
     volumes:
-      - static:/app/static/
+      - static:/backend_static
       - media:/media
   frontend:
     image: nexordon/kittygram_frontend
     env_file: .env
     command: cp -r /app/build/. /static/frontend/
     volumes:
-      - static:/static/frontend/
+      - static:/frontend_static
   nginx:
     image: nexordon/kittygram_gateway
     env_file: .env
     volumes:
-      - static:/var/html/static/
+      - static:/staticfiles/
       - media:/media
     ports:
       - 9000:80
