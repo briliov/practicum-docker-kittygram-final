@@ -20,7 +20,7 @@ services:
   frontend:
     image: nexordon/kittygram_frontend
     env_file: .env
-    command: cp -r /app/build/. /static/frontend/
+    command: cp -r /app/build/. /frontend_static/
     volumes:
       - static:/frontend_static
   nginx:
