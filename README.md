@@ -97,10 +97,10 @@ To successfully pass the platform's test validation checks, you are required to 
 ### Configuration Template for `tests.yml`
 
 ```yaml
-repo_owner: stasbasov
-kittygram_domain: https://stasbasov.ru
-taski_domain: https://stasbasov.ru
-dockerhub_username: stasbasov
+repo_owner: nexordon
+kittygram_domain: https://nexordon.servepics.com
+taski_domain: https://nexordon.work.gd
+dockerhub_username: nexordon
 vm_name: r-backend-vm-627627
 ```
 
