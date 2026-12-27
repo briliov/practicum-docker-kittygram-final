@@ -1,62 +1,10 @@
 # Kittygram Final — Containerization & CI/CD Project
 
-![Python](https://img.shields.io/badge/python-black?style=for-the-badge&logo=python&logoColor=ffdd54)
-![Django](https://img.shields.io/badge/django-black.svg?style=for-the-badge&logo=django&logoColor=3CB371)
-![DRF](https://img.shields.io/badge/DRF-black?style=for-the-badge&logo=django&logoColor=red)
-![NodeJS](https://img.shields.io/badge/node_js-black?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E)
+<!-- TECH_STACK:START layout="inline" -->
+<!-- TECH_STACK:END -->
 
-![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
-![Swagger](https://img.shields.io/badge/Swagger-black?style=for-the-badge&logo=swagger&logoColor=85EA2D)
-![OpenAPI Initiative](https://img.shields.io/badge/OpenAPI-black?style=for-the-badge&logo=openapiinitiative&logoColor=white)
-![Redoc](https://img.shields.io/badge/Redoc-black?style=for-the-badge&logo=googledocs&logoColor=white)
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-black?style=for-the-badge&logo=postgresql&logoColor=4169E1)
-![Nginx](https://img.shields.io/badge/nginx-black?style=for-the-badge&logo=nginx&logoColor=009639)
-![Docker](https://img.shields.io/badge/Docker-black?style=for-the-badge&logo=Docker&logoColor=2496ED)
-
-![pytest](https://img.shields.io/badge/pytest-black.svg?style=for-the-badge&logo=pytest&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GITHUB_ACTIONS-black?style=for-the-badge&logo=GITHUB&logoColor=white)
-![PowerShell](https://img.shields.io/badge/PowerShell-black.svg?style=for-the-badge&logo=gnometerminal&logoColor=1E90FF)
-
-![Git](https://img.shields.io/badge/git-black.svg?style=for-the-badge&logo=git&logoColor=orange)
-![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white)
 
 Kittygram Final is a hands-on project focused on the containerization and automated deployment of a social network platform for pet lovers. The stack combines a Django REST Framework backend, a React frontend, and an Nginx gateway, fully orchestrated inside Docker containers and managed seamlessly with a GitHub Actions CI/CD pipeline.
-
-## Repository Structure
-
-```text
-kittygram_final
-├── .env.example               # Environment variables template file
-├── .github
-│   └── workflows
-│       └── main.yml           # Core GitHub Actions workflow file
-├── .gitignore                 # Untracked file rules for Git
-├── README.md                  # Main documentation file
-├── backend                    # Django backend application codebase
-│   ├── .dockerignore
-│   ├── Dockerfile
-│   ├── README.md
-│   ├── cats
-│   ├── kittygram_backend
-│   ├── manage.py
-│   └── requirements.txt
-├── docker-compose.production.yml # Production Docker Compose ecosystem configuration
-├── docker-compose.yml         # Local Docker Compose development layout
-├── frontend                   # React frontend application codebase
-│   ├── .dockerignore
-│   ├── .gitignore
-│   ├── Dockerfile
-│   ├── README.md
-│   ├── package-lock.json
-│   ├── package.json
-│   ├── public
-│   └── src
-├── nginx                      # Gateway server Nginx configurations
-│   ├── Dockerfile
-│   └── nginx.conf
-└── tests.yml                  # Assignment verification data file for platform testing
-```
 
 ## Deployment Architecture
 
